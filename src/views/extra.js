@@ -96,6 +96,7 @@ export function capstoneView(ctx) {
             <pre class="m-soft p-3 text-xs sm:text-sm whitespace-pre-wrap m-0" style="font-family:inherit">${esc(s.followUpPrompt)}</pre>
           </div>` : ''}
           <div class="text-xs font-semibold m-green">验收标准：${annotateJargon(esc(s.check))}</div>
+          <p class="sm:hidden text-[11px] m-muted m-0">📱 手机浏览？点复制发到「微信文件传输助手」，回家坐电脑前贴给 AI。</p>
         </article>`;
       }).join('')}
     </div>
@@ -214,9 +215,9 @@ export function failsView(ctx) {
     <section class="m-focus p-5 sm:p-6 flex items-center gap-4 flex-wrap halftone">
       <div class="w-16 h-16 shrink-0">${botSvg(fc === FAIL_DEX.length ? 'proud' : 'petrified')}</div>
       <div class="flex-1 min-w-[200px] space-y-1">
-        <span class="nar-cap">💥 社死彩蛋收集墙</span>
-        <h1 class="text-2xl font-black">翻车图鉴 · 已解锁 ${fc}/${FAIL_DEX.length}</h1>
-        <p class="text-sm m-muted">每话精选 2 张离谱彩蛋卡（共 ${FAIL_DEX.length} 张）。点未解锁的「？」卡会直达那一幕；已解锁的卡片可以<b>一键生成 PNG 海报发朋友圈</b>！</p>
+        <span class="nar-cap">💥 翻车彩蛋收集墙</span>
+        <h1 class="text-2xl font-black">翻车彩蛋 · 已解锁 ${fc}/${FAIL_DEX.length}</h1>
+        <p class="text-sm m-muted">每话精选 2 张离谱彩蛋卡（共 ${FAIL_DEX.length} 张）。点未解锁的「？」卡会直达那一幕；已解锁卡片可<b>一键生成 PNG 分享图</b>！</p>
       </div>
     </section>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -264,8 +265,8 @@ export function builderView() {
     <div class="flex items-center gap-3.5 px-1">
       <div class="w-14 h-14 shrink-0 bob">${botSvg('happy')}</div>
       <div>
-        <h1 class="text-2xl font-black">🧾 点菜单生成器</h1>
-        <p class="m-muted text-sm">填 4 格自动拼出阿 Gent 绝不会端榴莲火锅的标准小票。</p>
+        <h1 class="text-2xl font-black">🧾 提问模板（点菜单）</h1>
+        <p class="m-muted text-sm">选场景填 4 个格，自动拼出 AI 一看就懂的指令。</p>
       </div>
     </div>
     <div class="grid lg:grid-cols-2 gap-5 items-start">
@@ -342,7 +343,7 @@ export function openBackupModal(ctx, openModal, closeModal, rerender) {
   <div class="grid grid-cols-3 gap-2 text-center">
     <div class="m-soft p-2.5"><div class="text-xs m-muted">课程</div><div class="font-black">${r.c}/8</div></div>
     <div class="m-soft p-2.5"><div class="text-xs m-muted">主线</div><div class="font-black">${ctx.capCount()}/8</div></div>
-    <div class="m-soft p-2.5"><div class="text-xs m-muted">图鉴</div><div class="font-black">${ctx.failCount()}/${FAIL_DEX.length}</div></div>
+    <div class="m-soft p-2.5"><div class="text-xs m-muted">彩蛋</div><div class="font-black">${ctx.failCount()}/${FAIL_DEX.length}</div></div>
   </div>
   <button class="m-btn w-full !py-2 !text-sm" id="modalPosterBtn">🖼️ 下载我的进度 / 开业小票 PNG</button>
   <div class="space-y-2 pt-2 m-divider">

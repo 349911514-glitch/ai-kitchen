@@ -10,6 +10,7 @@ import { track } from './lib/analytics.js';
 import { exportLaunchPoster } from './lib/poster.js';
 import { initJargonTooltips } from './lib/jargon.js';
 import { homeView, dayView, initDay } from './views/home.js';
+import { introView, initIntro } from './views/intro.js';
 import {
   capstoneView, initCapstone,
   rescueView, initRescue,
@@ -49,9 +50,37 @@ const ctx = {
   updateHeader() {
     const r = ctx.rank();
     const chip = document.getElementById('openBackupBtn');
-    if (chip) chip.textContent = `${r.icon} ${r.name} · ${r.c}/8`;
+    if (chip) chip.textContent = `${r.icon} ${r.name} · ${r.c}/8 话`;
     const nf = document.getElementById('navFails');
-    if (nf) nf.textContent = `💥 图鉴 ${ctx.failCount()}/${FAIL_DEX.length}`;
+    if (nf) nf.textContent = `💥 彩蛋 ${ctx.failCount()}/${FAIL_DEX.length}`;
+  },
+  renderMobileBar(opts = { mode: 'default', activeNav: 'home' }) {
+    const bar = document.getElementById('mobileBar');
+    if (!bar) return;
+    if (opts.mode === 'day-paged') {
+      const { step = 0, total = 5, onPrev, onNext } = opts;
+      bar.innerHTML = `
+        <button type="button" class="mob-pg-btn" id="mobPrev" ${step === 0 ? 'disabled' : ''}>← 上页</button>
+        <span class="mob-pg-ind">${step + 1}/${total}</span>
+        <button type="button" class="mob-pg-btn mob-pg-btn-primary flex-1" id="mobNext" ${step === total - 1 ? 'disabled' : ''}>下一页 →</button>
+        <button type="button" class="mob-pg-btn" id="mobPocket" aria-label="常用万能口令">📋 口令</button>`;
+      const prev = document.getElementById('mobPrev');
+      const next = document.getElementById('mobNext');
+      const pkt = document.getElementById('mobPocket');
+      if (prev && onPrev) prev.onclick = onPrev;
+      if (next && onNext) next.onclick = onNext;
+      if (pkt) pkt.onclick = openPocket;
+      return;
+    }
+    const nav = opts.activeNav || 'home';
+    bar.innerHTML = `
+      <a href="#/" class="mob-tab ${nav === 'home' ? 'mob-tab-on' : ''}"><span class="text-base leading-none">🗺️</span><span>学习</span></a>
+      <a href="#/fails" class="mob-tab ${nav === 'fails' ? 'mob-tab-on' : ''}"><span class="text-base leading-none">💥</span><span>彩蛋</span></a>
+      <a href="#/capstone" class="mob-tab ${nav === 'capstone' ? 'mob-tab-on' : ''}"><span class="text-base leading-none">🚀</span><span>实战</span></a>
+      <a href="#/rescue" class="mob-tab ${nav === 'rescue' ? 'mob-tab-on' : ''}"><span class="text-base leading-none">🚑</span><span>急诊</span></a>
+      <button type="button" class="mob-tab" id="mobPocket"><span class="text-base leading-none">📋</span><span>口令</span></button>`;
+    const pkt = document.getElementById('mobPocket');
+    if (pkt) pkt.onclick = openPocket;
   },
   async downloadLaunchPoster() {
     const r = ctx.rank();
@@ -83,10 +112,11 @@ if (!storageAvailable) showStorageWarning();
 /* 初始化顶栏 Logo & 页脚 */
 document.getElementById('logoBot').innerHTML = botSvg('happy');
 document.getElementById('siteFooter').innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3 pt-4 m-divider">
-  <div><b>${esc(SITE.brandName)}</b> · 进度保存在当前浏览器 · 工具界面常变，迷路时直接问 AI“用大白话告诉我下一步点哪里”</div>
+  <div><b>${esc(SITE.brandName)}</b> · 进度保存在当前浏览器 · 工具说明更新 ${esc(SITE.toolTipsUpdatedAt)} · 迷路时直接问 AI“用大白话告诉我下一步点哪里”</div>
   <div class="flex gap-3">
+    <a href="#/intro" class="hover:underline">60 秒热身</a>
     <a href="#/rescue" class="hover:underline">报错急诊</a>
-    <a href="#/capstone" class="hover:underline">主线实战</a>
+    <a href="#/capstone" class="hover:underline">跟着做实战</a>
     <button id="footerBackupBtn" class="bg-transparent border-0 p-0 cursor-pointer hover:underline text-xs" style="color:inherit">备份进度</button>
   </div>
 </div>`;
@@ -117,7 +147,7 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.toolbox-wrap')) closeToolbox();
 });
 
-/* 口袋小票抽屉 */
+/* 常用万能口令抽屉 */
 const pocketBackdrop = document.getElementById('pocketBackdrop');
 function openPocket() {
   closeToolbox();
@@ -128,7 +158,7 @@ function openPocket() {
     </div>
     <div class="text-xs m-muted leading-relaxed">“${esc(p.text)}”</div>
     <button class="m-btn2 !py-1 !px-2.5 !text-xs" data-copy="${esc(p.text)}">📋 复制</button>
-  </div>`).join('') + `<div class="pt-2"><a href="#/rescue" id="pocketToRescue" class="m-btn w-full !py-2 !text-xs">遇报错了？进急救速查表 →</a></div>`;
+  </div>`).join('') + `<div class="pt-2"><a href="#/rescue" id="pocketToRescue" class="m-btn w-full !py-2 !text-xs">遇报错了？进报错急诊表 →</a></div>`;
   pocketBackdrop.classList.remove('hidden');
   document.getElementById('pocketToRescue').onclick = () => pocketBackdrop.classList.add('hidden');
   track('pocket_open');
@@ -152,7 +182,12 @@ function closeModal() {
 }
 modalBackdrop.onclick = (e) => { if (e.target === modalBackdrop) closeModal(); };
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeModal(); closeToolbox(); pocketBackdrop.classList.add('hidden'); }
+  if (e.key === 'Escape') {
+    closeModal();
+    closeToolbox();
+    pocketBackdrop.classList.add('hidden');
+    document.getElementById('uiMobSheet')?.classList.add('hidden');
+  }
 });
 
 document.getElementById('openBackupBtn').onclick = () => openBackupModal(ctx, openModal, closeModal, renderRoute);
@@ -169,46 +204,66 @@ function parseHash() {
 function renderRoute() {
   ctx.updateHeader();
   closeToolbox();
+  document.getElementById('uiMobSheet')?.classList.add('hidden');
   const { path, params } = parseHash();
   const app = document.getElementById('main-content');
 
   let activeNav = 'home';
+  let mobNav = 'home';
+  let isDayRoute = false;
+
   if (path === '/' || path === '') {
     app.innerHTML = homeView(ctx);
     activeNav = 'home';
+    mobNav = 'home';
+    window.scrollTo(0, 0);
+  } else if (path === '/intro') {
+    app.innerHTML = introView();
+    initIntro(ctx);
+    activeNav = 'toolbox';
+    mobNav = 'home';
+    track('intro_view');
     window.scrollTo(0, 0);
   } else if (path === '/capstone') {
     app.innerHTML = capstoneView(ctx);
     initCapstone(ctx, renderRoute);
     activeNav = 'toolbox';
+    mobNav = 'capstone';
     window.scrollTo(0, 0);
   } else if (path === '/rescue') {
     app.innerHTML = rescueView();
     initRescue();
     activeNav = 'toolbox';
+    mobNav = 'rescue';
     window.scrollTo(0, 0);
   } else if (path === '/fails') {
     app.innerHTML = failsView(ctx);
     initFails();
     activeNav = 'fails';
+    mobNav = 'fails';
     window.scrollTo(0, 0);
   } else if (path === '/builder') {
     app.innerHTML = builderView();
     initBuilder();
     activeNav = 'toolbox';
+    mobNav = 'home';
     window.scrollTo(0, 0);
   } else if (path === '/glossary') {
     app.innerHTML = glossaryView();
     initGlossary();
     activeNav = 'toolbox';
+    mobNav = 'home';
     window.scrollTo(0, 0);
   } else if (/^\/day\/[0-7]$/.test(path)) {
+    isDayRoute = true;
     const id = +path.split('/')[2];
     const d = DAYS[id];
     const actParam = params.has('act') ? +params.get('act') : undefined;
+    const stepParam = params.has('step') ? +params.get('step') : undefined;
     app.innerHTML = dayView(d, ctx);
-    initDay(d, ctx, actParam, renderRoute);
+    initDay(d, ctx, actParam, renderRoute, stepParam);
     activeNav = 'home';
+    mobNav = 'home';
     track('day_view', { day: id });
     if (typeof actParam === 'number' && !Number.isNaN(actParam)) {
       setTimeout(() => {
@@ -221,6 +276,11 @@ function renderRoute() {
   } else {
     app.innerHTML = homeView(ctx);
     activeNav = 'home';
+    mobNav = 'home';
+  }
+
+  if (!isDayRoute) {
+    ctx.renderMobileBar({ mode: 'default', activeNav: mobNav });
   }
 
   document.querySelectorAll('[data-nav]').forEach((a) => {

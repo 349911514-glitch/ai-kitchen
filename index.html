@@ -20,18 +20,19 @@
         </span>
       </a>
 
-      <nav class="flex items-center gap-1 text-xs sm:text-sm" aria-label="主导航">
+      <nav class="hidden sm:flex items-center gap-1 text-sm" aria-label="主导航">
         <a href="#/" class="nav-btn" data-nav="home">🗺️ 学习</a>
-        <a href="#/fails" class="nav-btn" data-nav="fails" id="navFails">💥 图鉴</a>
+        <a href="#/fails" class="nav-btn" data-nav="fails" id="navFails">💥 彩蛋</a>
         <div class="toolbox-wrap">
           <button type="button" id="toolboxBtn" class="nav-btn" aria-expanded="false" aria-haspopup="menu" data-nav="toolbox">🧰 工具箱 ▾</button>
           <div id="toolboxMenu" class="toolbox-menu hidden" role="menu" aria-label="常用工具箱">
-            <a href="#/capstone" class="tb-item" role="menuitem"><span>🚀</span><span>主线实战（抽签器）</span></a>
+            <a href="#/intro" class="tb-item" role="menuitem"><span>🌱</span><span>60 秒开场热身</span></a>
+            <a href="#/capstone" class="tb-item" role="menuitem"><span>🚀</span><span>跟着做：午餐抽签器</span></a>
             <a href="#/rescue" class="tb-item" role="menuitem"><span>🚑</span><span>报错急诊速查表</span></a>
-            <a href="#/builder" class="tb-item" role="menuitem"><span>🧾</span><span>点菜单生成器</span></a>
-            <a href="#/glossary" class="tb-item" role="menuitem"><span>📖</span><span>后厨黑话词典</span></a>
+            <a href="#/builder" class="tb-item" role="menuitem"><span>🧾</span><span>提问模板（点菜单）</span></a>
+            <a href="#/glossary" class="tb-item" role="menuitem"><span>📖</span><span>黑话词典</span></a>
             <div class="m-divider my-1"></div>
-            <button type="button" id="openPocketBtn" class="tb-item" role="menuitem"><span>📋</span><span>口袋常用小票</span></button>
+            <button type="button" id="openPocketBtn" class="tb-item" role="menuitem"><span>📋</span><span>常用万能口令</span></button>
           </div>
         </div>
       </nav>
@@ -46,15 +47,21 @@
 
   <footer id="siteFooter" class="max-w-5xl mx-auto px-3 sm:px-4 pb-10 pt-4 text-xs m-muted"></footer>
 
-  <!-- 口袋小票抽屉 -->
+  <!-- 手机端底部拇指操作栏（仅 < 640px 显示） -->
+  <div id="mobileBar" class="sm:hidden mobile-thumb-bar" aria-label="手机快捷操作栏"></div>
+
+  <!-- Day 4 手机/平板端元素说明抽屉（直挂 body 下避免父级 transform/relative 破坏 fixed） -->
+  <div id="uiMobSheet" class="hidden lg:hidden fixed left-3 right-3 bottom-20 sm:bottom-5 z-40 m-focus p-3.5 max-h-[45vh] overflow-y-auto" style="background:#fffdf8" role="dialog" aria-label="元素说明"></div>
+
+  <!-- 常用万能口令抽屉 -->
   <div id="pocketBackdrop" class="hidden fixed inset-0 z-50" style="background:rgba(46,31,21,.45)">
-    <aside id="pocketDrawer" class="absolute right-0 top-0 bottom-0 w-full max-w-sm p-4 sm:p-5 overflow-y-auto space-y-4" style="background:var(--bg);border-left:2.5px solid var(--ink)" role="dialog" aria-modal="true" aria-label="口袋小票抽屉">
+    <aside id="pocketDrawer" class="absolute right-0 top-0 bottom-0 w-full max-w-sm p-4 sm:p-5 overflow-y-auto space-y-4" style="background:var(--bg);border-left:2.5px solid var(--ink)" role="dialog" aria-modal="true" aria-label="常用万能口令">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="font-black text-lg">📋 口袋常用小票</h2>
-          <div class="text-xs m-muted">干活卡住时点一下直接复制</div>
+          <h2 class="font-black text-lg">📋 常用万能口令</h2>
+          <div class="text-xs m-muted">卡住时一键复制（手机可先转微信发电脑）</div>
         </div>
-        <button id="closePocketBtn" class="m-btn2 !py-1 !px-2.5 text-sm" aria-label="关闭口袋抽屉">✕</button>
+        <button id="closePocketBtn" class="m-btn2 !py-1 !px-2.5 text-sm" aria-label="关闭口令抽屉">✕</button>
       </div>
       <div id="pocketBody" class="space-y-2.5"></div>
     </aside>
@@ -65,7 +72,7 @@
     <div id="modalCard" class="m-focus w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-4" style="background:var(--paper)" role="dialog" aria-modal="true"></div>
   </div>
 
-  <div id="toast" class="fixed left-1/2 bottom-5 -translate-x-1/2 z-[60] hidden pointer-events-none"></div>
+  <div id="toast" class="fixed left-1/2 bottom-20 sm:bottom-5 -translate-x-1/2 z-[60] hidden pointer-events-none"></div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

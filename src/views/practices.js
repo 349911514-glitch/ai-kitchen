@@ -289,14 +289,24 @@ export function renderUI(el) {
     </div>
     <div class="space-y-3">
       <div class="flex gap-2"><button class="m-btn2 !text-sm flex-1" id="demoModal">演示弹窗</button><button class="m-btn2 !text-sm flex-1" id="demoToast">演示轻提示</button></div>
-      <div id="uiInfo" class="m-soft p-4 text-sm m-muted">👈 点左边示范网页任意元素，看它叫什么、对 AI 怎么喊。</div>
+      <div id="uiInfo" class="hidden lg:block m-soft p-4 text-sm m-muted">👈 点左边示范网页任意元素，看它叫什么、对 AI 怎么喊。</div>
+      <div class="lg:hidden m-soft p-3 text-xs m-muted text-center">👆 点上方示范网页任意元素，底部弹出名称与 AI 喊法。</div>
     </div>
   </div>`;
   const mock = el.querySelector('#mock');
   const info = el.querySelector('#uiInfo');
+  const mobSheet = document.getElementById('uiMobSheet');
+  if (mobSheet) mobSheet.classList.add('hidden');
   function show(key) {
     const u = UI[key];
-    info.innerHTML = `<div class="fade space-y-2"><div class="flex items-center justify-between"><span class="text-lg font-black">${u.n}</span><span class="text-xs font-semibold m-muted">${u.en}</span></div><div class="text-xs font-bold"><span class="m-accent">比喻：</span>${u.m}</div><div class="text-xs m-muted">${u.p}</div><div class="p-2.5 rounded-xl bg-white text-xs font-bold" style="border:1.5px solid #e5d6c1">“${esc(u.say)}”</div><button class="m-btn2 !py-1 !px-2.5 !text-xs" data-copy="${esc(u.say)}">📋 复制这句话</button></div>`;
+    const html = `<div class="space-y-2"><div class="flex items-center justify-between gap-2"><span class="text-base sm:text-lg font-black">${u.n} <span class="text-xs font-semibold m-muted">${u.en}</span></span><button type="button" class="lg:hidden m-btn2 !py-0.5 !px-2 !text-xs" data-ui-close aria-label="关闭说明">✕</button></div><div class="text-xs font-bold"><span class="m-accent">比喻：</span>${u.m}</div><div class="text-xs m-muted">${u.p}</div><div class="p-2.5 rounded-xl bg-white text-xs font-bold" style="border:1.5px solid #e5d6c1">“${esc(u.say)}”</div><button class="m-btn2 !py-1 !px-2.5 !text-xs" data-copy="${esc(u.say)}">📋 复制这句话</button></div>`;
+    if (info) info.innerHTML = html;
+    if (window.innerWidth < 1024 && mobSheet) {
+      mobSheet.innerHTML = html;
+      mobSheet.classList.remove('hidden');
+      const clsBtn = mobSheet.querySelector('[data-ui-close]');
+      if (clsBtn) clsBtn.onclick = () => mobSheet.classList.add('hidden');
+    }
   }
   mock.addEventListener('click', (e) => {
     const h = e.target.closest('[data-ui]');

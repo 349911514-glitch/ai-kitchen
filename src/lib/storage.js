@@ -24,7 +24,9 @@ export function loadState() {
     capstone: {},
     feedback: {},
     reduceMotion: false,
-    readerMode: 'scroll' // 'scroll' | 'paged'
+    introDone: false,
+    lastRead: null,
+    readerMode: 'auto' // 'auto' (手机默认翻页 / 电脑默认长图) | 'scroll' | 'paged'
   };
   try {
     if (storageAvailable) {

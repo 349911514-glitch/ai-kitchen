@@ -88,6 +88,11 @@ const HERO_SFX = {
   7: ['开业大吉!', 'sfx-gold']
 };
 
+function isPaged(ctx) {
+  const m = ctx.state.readerMode || 'auto';
+  return m === 'paged' || (m === 'auto' && window.innerWidth < 640);
+}
+
 function renderStrip(d) {
   const artKey = 'day' + d.id;
   const artUrl = SITE.artReady?.[artKey];
@@ -95,9 +100,9 @@ function renderStrip(d) {
     const [sfxText, sfxCls] = HERO_SFX[d.id] || ['✨ 叮咚!', 'sfx-gold'];
     return `<div class="m-focus strip-bg">
       <div class="mg-panel" style="padding:0">
-        <img src="${esc(artUrl)}" alt="${esc(d.title)}" class="w-full block object-cover" style="max-height:420px" />
+        <img src="${esc(artUrl)}" alt="${esc(d.title)}" class="w-full block aspect-video object-cover" />
         <span class="nar-cap" style="position:absolute;top:12px;left:12px">第 ${d.id} 话 · ${esc(d.title)}</span>
-        <span class="sfx ${sfxCls} text-xl sm:text-3xl" style="position:absolute;bottom:14px;right:16px;transform:rotate(-6deg)">${sfxText}</span>
+        <span class="sfx ${sfxCls} text-lg sm:text-3xl" style="position:absolute;bottom:12px;right:14px;transform:rotate(-6deg)">${sfxText}</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         ${d.strip.slice(0, 3).map((p, i) => `<div class="mg-panel ${p.cls} p-3 flex flex-col justify-between gap-2 min-h-[146px]">
@@ -137,41 +142,51 @@ export function homeView(ctx) {
   const pct = Math.round((r.c / 8) * 100);
   const fc = ctx.failCount();
   const cc = ctx.capCount();
+  const needIntro = !ctx.state.introDone && r.c === 0;
+  const lr = ctx.state.lastRead;
 
-  return `<div class="space-y-8">
+  return `<div class="space-y-7">
     <section class="m-focus grid lg:grid-cols-[1.15fr_.85fr]" style="background:var(--paper)">
-      <div class="relative min-h-[240px] overflow-hidden">
-        <img src="${esc(SITE.artReady.hero)}" alt="AI 后厨主图" class="w-full h-full object-cover block" style="min-height:240px" />
+      <div class="relative overflow-hidden">
+        <img src="${esc(SITE.artReady.hero)}" alt="AI 后厨主图" class="w-full h-full aspect-video lg:aspect-auto object-cover block" />
         <span class="nar-cap" style="position:absolute;top:14px;left:14px">🍳 免费连载 · 零基础入门</span>
         <span class="sfx sfx-gold text-xl" style="position:absolute;bottom:14px;right:16px;transform:rotate(-5deg)">开火啦!</span>
       </div>
       <div class="p-5 sm:p-8 flex flex-col justify-center space-y-4">
         <div class="text-xs font-extrabold m-accent tracking-wide">用开餐厅的幽默漫画 · 3–7 天上手 AI 开发</div>
         <h1 class="text-2xl sm:text-3xl font-black leading-snug">你不用学做菜，<br>你要学会<span class="m-accent">开一家餐厅</span>。</h1>
-        <p class="m-muted text-sm">代码由记性只有 7 秒的厨师 <b>阿 Gent</b> 来写。边看漫画边通关，顺手把一个真实小工具<b>「部门午餐抽签器」</b>从空文件夹做到上线发同事群。</p>
+        <p class="m-muted text-sm">代码由记性只有 7 秒的厨师 <b>阿 Gent</b> 来写。先花 1 分钟看懂流程和 6 个常用词，再边看漫画边做出<b>「部门午餐抽签器」</b>上线发群！</p>
         <div class="flex flex-wrap gap-2.5 pt-1">
-          <a class="m-btn" href="#/day/${nextDay ? nextDay.id : 0}">${r.c === 0 ? '🚀 翻开第 0 话' : nextDay ? `▶ 继续第 ${nextDay.id} 话 · ${nextDay.title}` : '🎓 全话通关，再翻一遍'}</a>
-          <a class="m-btn2" href="#/capstone">🚀 主线实战 ${cc}/8</a>
+          ${needIntro
+            ? `<a class="m-btn" href="#/intro">🌱 60 秒看懂开发逻辑</a>
+               <a class="m-btn2" href="#/day/0">直接进第 0 话</a>`
+            : `<a class="m-btn" href="#/day/${nextDay ? nextDay.id : 0}">${r.c === 0 ? '🚀 翻开第 0 话' : nextDay ? `▶ 继续第 ${nextDay.id} 话 · ${nextDay.title}` : '🎓 全话通关，再翻一遍'}</a>
+               <a class="m-btn2" href="#/intro">🌱 60 秒热身</a>`}
         </div>
         <div class="pt-1 space-y-1.5">
-          <div class="flex justify-between text-xs font-bold"><span>${r.icon} ${r.name}</span><span class="m-muted">图鉴 ${fc}/${FAIL_DEX.length} · 课程 ${r.c}/8</span></div>
+          <div class="flex justify-between text-xs font-bold"><span>${r.icon} ${r.name}</span><span class="m-muted">彩蛋 ${fc}/${FAIL_DEX.length} · 已学 ${r.c}/8 话</span></div>
           <div class="h-2 rounded-full overflow-hidden" style="background:#f3e5cc"><div class="h-full transition-all" style="width:${pct}%;background:var(--orange)"></div></div>
         </div>
       </div>
     </section>
 
+    ${lr && typeof lr.day === 'number' && DAYS[lr.day] && r.c < 8 ? `<a href="#/day/${lr.day}?step=${lr.step || 0}" class="m-panel hover-lift p-3.5 px-4 flex items-center justify-between gap-3 no-underline" style="background:#fffdf6;border-color:#f59e0b;color:inherit">
+      <div class="text-xs sm:text-sm font-bold min-w-0 truncate">🔖 上次看到：第 ${lr.day} 话 · ${esc(DAYS[lr.day].title)}${typeof lr.step === 'number' ? `（第 ${lr.step + 1}/5 屏）` : ''}</div>
+      <span class="text-xs font-black m-accent shrink-0">继续看 →</span>
+    </a>` : ''}
+
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
       <a href="#/capstone" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
         <span class="text-3xl">🚀</span>
-        <div><div class="font-black text-sm">主线项目：午餐抽签器</div><div class="text-xs m-muted">8 步复制即做，上线发群 (${cc}/8)</div></div>
+        <div><div class="font-black text-sm">跟着做：午餐抽签器</div><div class="text-xs m-muted">8 步复制即做，上线发群 (${cc}/8)</div></div>
       </a>
       <a href="#/rescue" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
         <span class="text-3xl">🚑</span>
-        <div><div class="font-black text-sm">报错急诊速查表</div><div class="text-xs m-muted">12 个新手卡点，一键抄救命口令</div></div>
+        <div><div class="font-black text-sm">报错急诊速查表</div><div class="text-xs m-muted">看不懂红字？贴进来秒变人话口令</div></div>
       </a>
       <a href="#/fails" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
         <span class="text-3xl">💥</span>
-        <div><div class="font-black text-sm">翻车图鉴收藏墙</div><div class="text-xs m-muted">解锁社死彩蛋 + 下载 PNG (${fc}/16)</div></div>
+        <div><div class="font-black text-sm">翻车彩蛋墙</div><div class="text-xs m-muted">故意选错收集 + 下载 PNG (${fc}/16)</div></div>
       </a>
     </section>
 
@@ -222,31 +237,31 @@ export function dayView(d, ctx) {
   const capOk = !!ctx.state.capstone[d.id];
   const df = FAIL_DEX.filter((f) => f.day === d.id);
   const dfOk = df.filter((f) => ctx.state.fails[f.id]).length;
-  const paged = ctx.state.readerMode === 'paged';
+  const paged = isPaged(ctx);
   const fb = ctx.state.feedback[d.id] || '';
 
-  return `<div class="space-y-6" id="dayRoot" data-mode="${paged ? 'paged' : 'scroll'}">
-    <div class="flex items-center gap-3.5 flex-wrap px-1">
-      <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background:#fde047;border:2px solid var(--ink)">${d.emoji}</div>
-      <div class="flex-1 min-w-[180px]">
-        <div class="text-xs font-bold m-muted">第 ${d.id} 话 · ${d.time}${d.core ? ' · <span class="m-accent">⭐ 核心必练</span>' : ''} · <span class="whitespace-nowrap">工具说明更新 ${SITE.toolTipsUpdatedAt}</span></div>
-        <h1 class="text-2xl sm:text-3xl font-black leading-tight">${d.title}</h1>
-        <div class="m-muted text-sm">${d.sub}</div>
+  return `<div class="space-y-5 sm:space-y-6" id="dayRoot" data-mode="${paged ? 'paged' : 'scroll'}">
+    <div class="flex items-center gap-3 flex-wrap px-1">
+      <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background:#fde047;border:2px solid var(--ink)">${d.emoji}</div>
+      <div class="flex-1 min-w-[170px]">
+        <div class="text-xs font-bold m-muted">第 ${d.id} 话 · ${d.time}${d.core ? ' · <span class="m-accent">⭐ 核心</span>' : ''}</div>
+        <h1 class="text-xl sm:text-3xl font-black leading-tight">${d.title}</h1>
+        <div class="m-muted text-xs sm:text-sm">${d.sub}</div>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
-        <button id="toggleReaderBtn" class="m-btn2 !text-xs !py-1.5 !px-2.5">${paged ? '📜 切回长图模式' : '📖 切翻页阅读'}</button>
-        <a href="#/fails" class="m-btn2 !text-xs !py-1.5 !px-2.5">💥 ${dfOk}/${df.length}</a>
+        <button id="toggleReaderBtn" class="m-btn2 !text-xs !py-1.5 !px-2.5">${paged ? '📜 长图模式' : '📖 翻页阅读'}</button>
+        <a href="#/fails" class="hidden sm:inline-flex m-btn2 !text-xs !py-1.5 !px-2.5">💥 ${dfOk}/${df.length}</a>
         ${ctx.state.done[d.id] ? '<span class="stamp stamp-good text-xs">已出餐</span>' : ''}
       </div>
     </div>
 
-    ${paged ? `<div class="m-panel p-2 flex gap-1 overflow-x-auto whitespace-nowrap no-scrollbar" id="pageTabs">
-      ${['① 漫画', '② 黑板与小票', '③ 主线实战', '④ 小机关', '⑤ 翻车剧场'].map((t, i) => `<button data-step="${i}" class="nav-btn !py-1 !px-3 text-xs ${i === 0 ? 'nav-on' : ''}">${t}</button>`).join('')}
+    ${paged ? `<div class="m-panel p-1.5 flex gap-1 overflow-x-auto whitespace-nowrap no-scrollbar" id="pageTabs">
+      ${['① 漫画', '② 黑板', '③ 实战', '④ 试玩', '⑤ 剧场'].map((t, i) => `<button data-step="${i}" class="nav-btn !py-1 !px-2.5 text-xs ${i === 0 ? 'nav-on' : ''}">${t}</button>`).join('')}
     </div>` : ''}
 
-    <div class="day-sec space-y-6" data-step="0">
+    <div class="day-sec space-y-5" data-step="0">
       ${renderStrip(d)}
-      ${d.id === 0 ? `${renderLunchDemoHtml('day0LunchDemo')}${renderNannyCard()}` : ''}
+      ${d.id === 0 ? `${renderLunchDemoHtml('day0LunchDemo')}<details class="m-panel p-4" style="background:#fffdf6"><summary class="font-black text-sm cursor-pointer">💻 回家打开电脑准备开工时，再点这里展开「3 分钟保姆卡」</summary><div class="pt-3">${renderNannyCard()}</div></details>` : ''}
     </div>
 
     <div class="day-sec space-y-6" data-step="1">
@@ -297,6 +312,7 @@ export function dayView(d, ctx) {
           <pre class="m-soft p-3 text-xs sm:text-sm whitespace-pre-wrap m-0" style="font-family:inherit">${esc(cap.followUpPrompt)}</pre>
           <button class="m-btn2 !py-1.5 !px-3.5 !text-xs" data-copy="${esc(cap.followUpPrompt)}">📋 复制②-B（确认后开炒）</button>
         </div>` : ''}
+        <p class="sm:hidden text-[11px] m-muted m-0">📱 手机浏览？点复制发到「微信文件传输助手」，回家坐电脑前贴给 AI。</p>
       </section>
     </div>
 
@@ -315,7 +331,7 @@ export function dayView(d, ctx) {
       </section>
     </div>
 
-    ${paged ? `<div class="flex justify-between gap-2" id="pageNav">
+    ${paged ? `<div class="hidden sm:flex justify-between gap-2" id="pageNav">
       <button class="m-btn2" id="pgPrev">← 上一页</button>
       <span class="text-xs m-muted self-center font-bold" id="pgInd">1 / 5</span>
       <button class="m-btn" id="pgNext">下一页 →</button>
@@ -330,7 +346,7 @@ export function dayView(d, ctx) {
   </div>`;
 }
 
-export function initDay(d, ctx, startAct, rerender) {
+export function initDay(d, ctx, startAct, rerender, startStep) {
   if (d.id === 0) {
     initLunchDemo('day0LunchDemo');
     initNannyCard();
@@ -365,7 +381,7 @@ export function initDay(d, ctx, startAct, rerender) {
       ctx.state.feedback[d.id] = b.dataset.fb;
       ctx.persist();
       track('lesson_feedback', { day: d.id, vote: b.dataset.fb });
-      toast(b.dataset.fb === 'up' ? '👍 收到，继续保持！' : '🤔 收到！试试左上角「🚑 急诊」或直接把报错发给 AI 讲人话');
+      toast(b.dataset.fb === 'up' ? '👍 收到，继续保持！' : '🤔 收到！试试底部/工具箱「报错急诊」或直接把报错发给 AI 讲人话');
       document.querySelectorAll('[data-fb]').forEach((x) => x.classList.toggle('nav-on', x.dataset.fb === b.dataset.fb));
     };
   });
@@ -374,28 +390,52 @@ export function initDay(d, ctx, startAct, rerender) {
   const tg = document.getElementById('toggleReaderBtn');
   if (tg) {
     tg.onclick = () => {
-      ctx.state.readerMode = ctx.state.readerMode === 'paged' ? 'scroll' : 'paged';
+      ctx.state.readerMode = isPaged(ctx) ? 'scroll' : 'paged';
       ctx.persist();
       rerender();
     };
   }
 
   // 分步翻页阅读逻辑
-  if (ctx.state.readerMode === 'paged') {
-    let step = typeof startAct === 'number' ? 4 : 0;
+  if (isPaged(ctx)) {
+    let step = typeof startAct === 'number' && !Number.isNaN(startAct)
+      ? 4
+      : typeof startStep === 'number' && !Number.isNaN(startStep)
+        ? startStep
+        : 0;
     const secs = [...document.querySelectorAll('.day-sec')];
     const tabs = [...document.querySelectorAll('#pageTabs [data-step]')];
     function showStep(s) {
       step = Math.max(0, Math.min(secs.length - 1, s));
       secs.forEach((el, i) => { el.style.display = i === step ? '' : 'none'; });
       tabs.forEach((el, i) => el.classList.toggle('nav-on', i === step));
-      document.getElementById('pgInd').textContent = `${step + 1} / ${secs.length}`;
-      document.getElementById('pgPrev').disabled = step === 0;
-      document.getElementById('pgNext').disabled = step === secs.length - 1;
+      const pgInd = document.getElementById('pgInd');
+      const pgPrev = document.getElementById('pgPrev');
+      const pgNext = document.getElementById('pgNext');
+      if (pgInd) pgInd.textContent = `${step + 1} / ${secs.length}`;
+      if (pgPrev) pgPrev.disabled = step === 0;
+      if (pgNext) pgNext.disabled = step === secs.length - 1;
+      const ms = document.getElementById('uiMobSheet');
+      if (ms && step !== 3) ms.classList.add('hidden');
+      ctx.state.lastRead = { day: d.id, step, ts: Date.now() };
+      ctx.persist();
+      ctx.renderMobileBar({
+        mode: 'day-paged',
+        step,
+        total: secs.length,
+        onPrev: () => { showStep(step - 1); window.scrollTo(0, 0); },
+        onNext: () => { showStep(step + 1); window.scrollTo(0, 0); }
+      });
     }
     tabs.forEach((b) => { b.onclick = () => showStep(+b.dataset.step); });
-    document.getElementById('pgPrev').onclick = () => { showStep(step - 1); window.scrollTo(0, 0); };
-    document.getElementById('pgNext').onclick = () => { showStep(step + 1); window.scrollTo(0, 0); };
+    const pgPrev = document.getElementById('pgPrev');
+    const pgNext = document.getElementById('pgNext');
+    if (pgPrev) pgPrev.onclick = () => { showStep(step - 1); window.scrollTo(0, 0); };
+    if (pgNext) pgNext.onclick = () => { showStep(step + 1); window.scrollTo(0, 0); };
     showStep(step);
+  } else {
+    ctx.state.lastRead = { day: d.id, step: null, ts: Date.now() };
+    ctx.persist();
+    ctx.renderMobileBar({ mode: 'default', activeNav: 'home' });
   }
 }

@@ -40,6 +40,7 @@ body {
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
 
 /* 顶栏 */
+@layer components {
 .site-header {
   background: rgba(255, 253, 249, 0.95);
   backdrop-filter: blur(8px);
@@ -270,17 +271,45 @@ body.reduce-motion .confetti-p { display: none !important; }
 }
 .tb-item:hover { background: #ffedd5; }
 
-/* 375px 手机精致适配 */
-@media (max-width: 640px) {
+/* 手机端底部拇指操作栏 */
+.mobile-thumb-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+  background: rgba(255, 253, 249, 0.96); backdrop-filter: blur(10px);
+  border-top: 1.8px solid var(--line);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 6px;
+}
+@media (min-width: 640px) {
+  .mobile-thumb-bar { display: none; }
+}
+.mob-tab {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; padding: 4px 2px; border-radius: 10px; text-decoration: none;
+  background: transparent; border: 0; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.mob-tab-on { background: #ffedd5; color: var(--orange-d); font-weight: 900; }
+.mob-pg-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+  cursor: pointer; white-space: nowrap; border: 1.5px solid #e0cfba;
+  background: var(--soft); color: var(--ink);
+}
+.mob-pg-btn-primary {
+  background: var(--orange); color: #fff; border: 2px solid var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.mob-pg-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.mob-pg-ind {
+  font-size: 12px; font-weight: 800; color: var(--muted);
+  min-width: 40px; text-align: center;
+}
+}
+
+/* 375px 手机精致适配（单行精简顶栏 + 底部留白） */
+@media (max-width: 639px) {
+  body { padding-bottom: 76px; }
   .m-focus { box-shadow: 3px 3px 0 var(--ink); }
   .lead-card { box-shadow: 3px 3px 0 var(--ink); }
-  .rank-chip { padding: 4px 9px; font-size: 11.5px; }
-  .site-header > div { flex-wrap: wrap; }
-  .site-header nav {
-    width: 100%; order: 3; justify-content: space-between;
-    padding-top: 6px; border-top: 1px dashed var(--line);
-    white-space: nowrap;
-  }
-  .site-header nav .nav-btn { white-space: nowrap; padding: 5px 8px; }
+  .rank-chip { padding: 4px 10px; font-size: 11.5px; }
   .toolbox-menu { right: 0; width: 224px; }
 }

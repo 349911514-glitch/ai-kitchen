@@ -67,7 +67,7 @@ export const DAYS=[
        out:'阿 Gent 掏出 500 个文件夹，你连首页按钮在哪都找不到！',
        tip:'大项目要拆小步，第一步先做最小可用版。'}
     ]},
-   {mood:'smug',scene:'阿 Gent 吐出一句："已配置脚手架并挂载 DOM 节点。"',
+   {mood:'smug',scene:'阿 Gent 突然飙黑话："已配置脚手架并挂载 DOM 节点。"（听不懂就对了，故意演示它说外星话！）',
     say:'"听懂了吗老板？再加点中间件？"',
     opts:[
       {ico:'🤫',t:'"嗯嗯……很专业，继续！"',r:'bad',m:'smug',fx:'💥 翻车!',
@@ -482,7 +482,7 @@ export const DAYS=[
    {cls:'halftone',sfx:'咔嚓剪彩!',sfxC:'sfx-gold',cap:'格 4 · 正式营业',mood:'proud',say:'全世界都能推门进店啦！🎉'}
  ],
  plain:[
-   '🚪 <b>部署 = 开门营业</b>：把自家电脑里的网站搬到公网，发链接谁都能点开。纯前端小工具可用免费静态托管（Vercel、Netlify、Cloudflare Pages、GitHub Pages）。',
+   '🚪 <b>部署 = 开门营业</b>：把自家电脑里的网页搬到公网，发链接谁都能点开。新手最推荐先用 <b>Cloudflare Pages</b>（把文件夹拖上去就免费上线）；进阶也可以了解 Vercel、Netlify 或 GitHub Pages。',
    '🏷️ <b>域名 = 门牌地址</b>。如用国内服务器绑自己的域名，一般需先做<b>备案</b>。',
    '🔁 <b>上线不是终点</b>：发给同事用 → 收吐槽 → 改菜谱 → 再上线！'
  ],
