@@ -114,7 +114,7 @@ document.getElementById('logoBot').innerHTML = botSvg('happy');
 document.getElementById('siteFooter').innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3 pt-4 m-divider">
   <div><b>${esc(SITE.brandName)}</b> · 进度保存在当前浏览器 · 工具说明更新 ${esc(SITE.toolTipsUpdatedAt)} · 迷路时直接问 AI“用大白话告诉我下一步点哪里”</div>
   <div class="flex gap-3">
-    <a href="#/intro" class="hover:underline">60 秒热身</a>
+    <a href="#/intro" class="hover:underline">造食谱 App</a>
     <a href="#/rescue" class="hover:underline">报错急诊</a>
     <a href="#/capstone" class="hover:underline">跟着做实战</a>
     <button id="footerBackupBtn" class="bg-transparent border-0 p-0 cursor-pointer hover:underline text-xs" style="color:inherit">备份进度</button>

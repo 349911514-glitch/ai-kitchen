@@ -155,13 +155,13 @@ export function homeView(ctx) {
       <div class="p-5 sm:p-8 flex flex-col justify-center space-y-4">
         <div class="text-xs font-extrabold m-accent tracking-wide">用开餐厅的幽默漫画 · 3–7 天上手 AI 开发</div>
         <h1 class="text-2xl sm:text-3xl font-black leading-snug">你不用学做菜，<br>你要学会<span class="m-accent">开一家餐厅</span>。</h1>
-        <p class="m-muted text-sm">代码由记性只有 7 秒的厨师 <b>阿 Gent</b> 来写。先花 1 分钟看懂流程和 6 个常用词，再边看漫画边做出<b>「部门午餐抽签器」</b>上线发群！</p>
+        <p class="m-muted text-sm">代码由记性只有 7 秒的厨师 <b>阿 Gent</b> 来写。先看 1 分钟漫画，亲眼看一个<b>《冰箱剩菜救星》食谱 App</b> 怎么从第一句话做到上线，再边玩边做你的<b>「部门午餐抽签器」</b>发群！</p>
         <div class="flex flex-wrap gap-2.5 pt-1">
           ${needIntro
-            ? `<a class="m-btn" href="#/intro">🌱 60 秒看懂开发逻辑</a>
+            ? `<a class="m-btn" href="#/intro">🍳 1 分钟造个食谱 App</a>
                <a class="m-btn2" href="#/day/0">直接进第 0 话</a>`
             : `<a class="m-btn" href="#/day/${nextDay ? nextDay.id : 0}">${r.c === 0 ? '🚀 翻开第 0 话' : nextDay ? `▶ 继续第 ${nextDay.id} 话 · ${nextDay.title}` : '🎓 全话通关，再翻一遍'}</a>
-               <a class="m-btn2" href="#/intro">🌱 60 秒热身</a>`}
+               <a class="m-btn2" href="#/intro">🍳 看食谱 App 漫画</a>`}
         </div>
         <div class="pt-1 space-y-1.5">
           <div class="flex justify-between text-xs font-bold"><span>${r.icon} ${r.name}</span><span class="m-muted">彩蛋 ${fc}/${FAIL_DEX.length} · 已学 ${r.c}/8 话</span></div>
