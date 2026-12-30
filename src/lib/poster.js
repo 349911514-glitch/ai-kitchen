@@ -107,7 +107,7 @@ export async function exportLaunchPoster({ rankIcon, rankName, doneCount, totalD
   const stats = [
     ['通关课程', `${doneCount}/${totalDays} 话`],
     ['主线抽签器', `${capDone}/${capTotal} 步`],
-    ['翻车图鉴', `${failCount}/${totalFails} 张`]
+    ['翻车彩蛋', `${failCount}/${totalFails} 张`]
   ];
   stats.forEach(([k, v], i) => {
     const bx = 96 + i * 178;
@@ -196,7 +196,7 @@ export async function exportFailPoster(fail) {
   ctx.fillStyle = '#2e1f15';
   ctx.font = `900 18px ${font}`;
   ctx.textAlign = 'center';
-  ctx.fillText(`第 ${fail.day} 话 · 翻车图鉴`, 180, 118);
+  ctx.fillText(`第 ${fail.day} 话 · 翻车彩蛋`, 180, 118);
 
   ctx.save();
   ctx.translate(W - 160, 126);

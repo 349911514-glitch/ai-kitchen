@@ -140,7 +140,7 @@ export function renderKitchenMap(el, ctx) {
       <h2 class="text-lg font-black">⚡ 后厨工位通电拼图</h2>
       <span class="text-xs font-extrabold ${okCount === 5 ? 'm-green' : 'm-accent'}">亮灯 ${okCount}/5</span>
     </div>
-    <p class="text-sm m-muted">先点一个牌子，再点对应厨房工位贴上去。</p>
+    <p class="text-sm m-muted">先点一个牌子，再点对应厨房工位贴上去。不用死记英文，想想平时点外卖时谁干啥活就行～</p>
     <div class="flex flex-wrap gap-2">${pool.map((tok) => {
       const used = Object.values(placed).includes(tok);
       return `<button data-tok="${tok}" class="m-btn2 !py-1.5 !px-3.5 text-sm ${pick === tok ? 'nav-on' : ''} ${used ? 'opacity-40' : ''}">${tok}</button>`;
@@ -342,7 +342,7 @@ export function renderER(el, ctx) {
     }
     const s = ER[step];
     el.innerHTML = `<div class="flex items-center justify-between"><h2 class="text-lg font-black">🚑 客诉急诊室</h2><span class="text-xs font-extrabold m-red">第 ${step + 1}/${ER.length} 幕</span></div>
-    <p class="text-xs m-muted">这里是实操演练；想收集「翻车图鉴」，请看下面的「🎭 主厨翻车剧场」。</p>
+    <p class="text-xs m-muted">这里是实操演练；想做通关小测和收集「翻车彩蛋」，请看下一屏「🎭 情景小测」。</p>
     <div class="m-focus p-4 flex items-center gap-3 halftone-red">
       <div class="w-16 h-16 shrink-0" id="erBot">${botSvg(s.mood)}</div>
       <div class="bubble bubble-tail-l text-sm flex-1">${s.say}</div>
@@ -375,6 +375,7 @@ export function renderVault(el, d, ctx) {
   function draw() {
     const dish = ver === 1 ? { e: '🍜✨', t: 'v1 · 美味番茄面', c: '#f0fdf4' } : { e: '🍲💥', t: 'v2 · 改崩黑炭锅', c: '#fef2f2' };
     el.innerHTML = `<h2 class="text-lg font-black">🛡️ 时光存档机 & 防小浣熊保险柜</h2>
+    <p class="text-xs m-muted">左边体验「改崩一键退回」，右边体验「把付费密钥锁进保险柜」（纯小工具一般用不到密钥，提前知道不吃亏）。</p>
     <div class="grid md:grid-cols-2 gap-4">
       <div class="m-focus p-4 space-y-3 text-center" style="background:${dish.c}">
         <div class="text-xs font-bold m-muted">💾 Git 菜谱时光机</div>
@@ -428,7 +429,7 @@ export function renderLaunch(el, ctx) {
     ${opened ? `<div class="m-focus p-5 text-center space-y-3 pop halftone" style="background:#fffdf8">
       <div class="text-xs font-black m-accent">★ AI 后厨开业认证小票 ★</div>
       <div class="text-2xl font-black">🎉 恭喜开张！</div>
-      <div class="text-sm font-bold">${r.icon} ${r.name} · 通关 ${r.c}/8 · 主线 ${ctx.capCount()}/8 · 翻车图鉴 ${ctx.failCount()}/16</div>
+      <div class="text-sm font-bold">${r.icon} ${r.name} · 通关 ${r.c}/8 · 主线 ${ctx.capCount()}/8 · 翻车彩蛋 ${ctx.failCount()}/16</div>
       <div class="flex gap-2 justify-center flex-wrap">
         <span class="stamp stamp-good text-xs">准予营业</span>
         <button class="m-btn !py-1.5 !text-sm" id="dlLaunchPoster">🖼️ 下载开业小票 PNG</button>

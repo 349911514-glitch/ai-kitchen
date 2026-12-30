@@ -403,7 +403,7 @@ export function openBackupModal(ctx, openModal, closeModal, rerender) {
     rerender();
   };
   document.getElementById('resetAllBtn').onclick = () => {
-    if (!window.confirm('确定清空本机全部课程、主线与翻车图鉴进度吗？建议先复制上方进度码备份。')) return;
+    if (!window.confirm('确定清空本机全部课程、主线与翻车彩蛋进度吗？建议先复制上方进度码备份。')) return;
     ctx.state.done = {}; ctx.state.fails = {}; ctx.state.checks = {}; ctx.state.capstone = {};
     ctx.persist();
     ctx.updateHeader();

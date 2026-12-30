@@ -45,6 +45,7 @@ function renderNannyCard() {
       <h2 class="text-base sm:text-lg font-black">🍼 开工前 3 分钟保姆卡（零基础必看）</h2>
       <span class="text-xs m-muted font-semibold">界面更新于 ${SITE.toolTipsUpdatedAt}</span>
     </div>
+    <p class="text-xs sm:text-sm m-muted">💡 还没装电脑软件？去官网下载安装任一款即可（Antigravity / Codex / Cursor / Trae 都有免费额度，跟手机豆包的区别是它们能直接帮你建文件、写网页）。现在用手机浏览时，先不用急着装！</p>
     <p class="text-xs sm:text-sm m-muted">选一下你现在打开的工具，看看第一步怎么开始（<b style="color:var(--ink)">所有英文弹窗不用怕，对照下表放心点</b>）：</p>
     <div class="flex flex-wrap gap-1.5" id="nannyTabs">
       ${Object.entries(TOOL_GUIDES).map(([k, v], i) => `<button type="button" data-tool="${k}" class="m-btn2 !py-1 !px-3 !text-xs ${i === 0 ? 'nav-on' : ''}">${v.name}</button>`).join('')}
@@ -155,7 +156,7 @@ export function homeView(ctx) {
       <div class="p-5 sm:p-8 flex flex-col justify-center space-y-4">
         <div class="text-xs font-extrabold m-accent tracking-wide">用开餐厅的幽默漫画 · 3–7 天上手 AI 开发</div>
         <h1 class="text-2xl sm:text-3xl font-black leading-snug">你不用学做菜，<br>你要学会<span class="m-accent">开一家餐厅</span>。</h1>
-        <p class="m-muted text-sm">代码由记性只有 7 秒的厨师 <b>阿 Gent</b> 来写。先看 1 分钟漫画，亲眼看一个<b>《冰箱剩菜救星》食谱 App</b> 怎么从第一句话做到上线，再边玩边做你的<b>「部门午餐抽签器」</b>发群！</p>
+        <p class="m-muted text-sm">这是一本零代码图解手册：你不用写代码，也不用背英文。先看 1 分钟<b>《冰箱剩菜救星》漫画</b>看懂全流程，再按 3 个阶段刷完 8 篇短漫画，顺手做出能发微信群的<b>《部门午餐抽签器》</b>！</p>
         <div class="flex flex-wrap gap-2.5 pt-1">
           ${needIntro
             ? `<a class="m-btn" href="#/intro">🍳 1 分钟造个食谱 App</a>
@@ -175,48 +176,103 @@ export function homeView(ctx) {
       <span class="text-xs font-black m-accent shrink-0">继续看 →</span>
     </a>` : ''}
 
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <a href="#/capstone" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
-        <span class="text-3xl">🚀</span>
-        <div><div class="font-black text-sm">跟着做：午餐抽签器</div><div class="text-xs m-muted">8 步复制即做，上线发群 (${cc}/8)</div></div>
-      </a>
-      <a href="#/rescue" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
-        <span class="text-3xl">🚑</span>
-        <div><div class="font-black text-sm">报错急诊速查表</div><div class="text-xs m-muted">看不懂红字？贴进来秒变人话口令</div></div>
-      </a>
-      <a href="#/fails" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
-        <span class="text-3xl">💥</span>
-        <div><div class="font-black text-sm">翻车彩蛋墙</div><div class="text-xs m-muted">故意选错收集 + 下载 PNG (${fc}/16)</div></div>
-      </a>
+    <section class="m-panel p-4 sm:p-5 space-y-3" style="background:#fffdf6">
+      <div class="flex items-baseline justify-between flex-wrap gap-2">
+        <h2 class="text-base sm:text-lg font-black">👋 第一次来？10 秒看懂怎么用</h2>
+        <span class="text-xs m-muted">手机先看，回家再做</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+        <div class="m-soft p-3.5 space-y-1">
+          <div class="font-black">1️⃣ 手机先看懂</div>
+          <div class="text-xs m-muted leading-snug">躺着刷 1 分钟食谱漫画和 8 篇短图文，不需要懂代码、也不用背英文。</div>
+        </div>
+        <div class="m-soft p-3.5 space-y-1">
+          <div class="font-black">2️⃣ 电脑装助手</div>
+          <div class="text-xs m-muted leading-snug">跟手机豆包不同，电脑 AI 软件（如 Antigravity / Codex）能直接帮你建文件、写网页。</div>
+        </div>
+        <div class="m-soft p-3.5 space-y-1">
+          <div class="font-black">3️⃣ 照抄做出成品</div>
+          <div class="text-xs m-muted leading-snug">回家坐电脑前照抄 8 句话，做出真正的《午餐抽签器》发进微信群！</div>
+        </div>
+      </div>
     </section>
 
-    <section class="space-y-4">
+    <section class="space-y-5">
       <div class="flex items-baseline justify-between flex-wrap gap-2 px-1">
-        <h2 class="text-xl font-black">🗺️ 连载目录 · 8 话闯关</h2>
+        <h2 class="text-xl font-black">🗺️ 8 课入门路线 · 按 3 个阶段学</h2>
         <span class="text-xs m-muted font-semibold">标 <b class="m-accent">⭐ 核心</b> 的 3 话最值得反复看</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        ${DAYS.map((d) => {
-          const df = FAIL_DEX.filter((f) => f.day === d.id);
-          const dfOk = df.filter((f) => ctx.state.fails[f.id]).length;
-          return `<a href="#/day/${d.id}" class="m-panel hover-lift p-4 text-left flex flex-col gap-1.5 no-underline" style="color:inherit;background:${ctx.state.done[d.id] ? '#f0fdf4' : 'var(--paper)'}">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">${d.emoji}</span>
-              ${ctx.state.done[d.id] ? '<span class="text-xs font-black m-green">✓ 已出餐</span>' : d.core ? '<span class="text-xs font-black m-accent">⭐ 核心</span>' : `<span class="text-xs m-muted">${d.time}</span>`}
-            </div>
-            <div class="text-xs m-muted font-semibold mt-1">第 ${d.id} 话 · ${d.time}</div>
-            <div class="font-black text-base">${d.title}</div>
-            <div class="text-xs m-muted leading-snug">${d.sub}</div>
-            <div class="mt-auto pt-2 text-[11px] m-muted flex justify-between"><span>彩蛋 ${dfOk}/${df.length}</span><span>${ctx.state.capstone[d.id] ? '🚀 已做' : '○ 实战'}</span></div>
-          </a>`;
-        }).join('')}
+      ${[
+        {
+          head: '🟢 第一阶段：先搞明白怎么回事（第 0–2 话）',
+          sub: '装好工具、摸清 AI 脾气、看懂网页怎么拼出来的',
+          list: DAYS.slice(0, 3),
+          cols: 'sm:grid-cols-3',
+          bg: '#f0fdf4',
+          bd: '#bbf7d0'
+        },
+        {
+          head: '🟠 第二阶段：学会指挥 AI 干活（第 3–5 话 · 最核心）',
+          sub: '把话说明白、截图改好看、坏了怎么修',
+          list: DAYS.slice(3, 6),
+          cols: 'sm:grid-cols-3',
+          bg: '#fff7ed',
+          bd: '#fed7aa'
+        },
+        {
+          head: '🔵 第三阶段：存好盘并上线发群（第 6–7 话）',
+          sub: '防改崩存档 + 保护密码，免费发到公网',
+          list: DAYS.slice(6, 8),
+          cols: 'sm:grid-cols-2',
+          bg: '#eff6ff',
+          bd: '#bfdbfe'
+        }
+      ].map((st) => `<div class="space-y-2.5">
+        <div class="px-3.5 py-2 rounded-xl flex items-baseline justify-between flex-wrap gap-1" style="background:${st.bg};border:1.5px solid ${st.bd}">
+          <span class="font-black text-sm">${st.head}</span>
+          <span class="text-xs m-muted">${st.sub}</span>
+        </div>
+        <div class="grid grid-cols-1 ${st.cols} gap-3">
+          ${st.list.map((d) => {
+            const df = FAIL_DEX.filter((f) => f.day === d.id);
+            const dfOk = df.filter((f) => ctx.state.fails[f.id]).length;
+            return `<a href="#/day/${d.id}" class="m-panel hover-lift p-4 text-left flex flex-col gap-1.5 no-underline" style="color:inherit;background:${ctx.state.done[d.id] ? '#f0fdf4' : 'var(--paper)'}">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">${d.emoji}</span>
+                ${ctx.state.done[d.id] ? '<span class="text-xs font-black m-green">✓ 已学完</span>' : d.core ? '<span class="text-xs font-black m-accent">⭐ 核心</span>' : `<span class="text-xs m-muted">${d.time}</span>`}
+              </div>
+              <div class="text-xs m-muted font-semibold mt-1">第 ${d.id} 话 · ${esc(d.comicTag || '')}</div>
+              <div class="font-black text-base leading-snug">${esc(d.title)}</div>
+              <div class="text-xs m-muted leading-snug">${esc(d.sub)}</div>
+              <div class="mt-auto pt-2 text-[11px] m-muted flex justify-between"><span>彩蛋 ${dfOk}/${df.length}</span><span>${ctx.state.capstone[d.id] ? '💻 已做' : '○ 实操'}</span></div>
+            </a>`;
+          }).join('')}
+        </div>
+      </div>`).join('')}
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-black px-1">🧰 卡住了？随时可用的工具箱</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <a href="#/capstone" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
+          <span class="text-3xl">🚀</span>
+          <div><div class="font-black text-sm">跟着做：午餐抽签器</div><div class="text-xs m-muted">8 步复制即做，上线发群 (${cc}/8)</div></div>
+        </a>
+        <a href="#/rescue" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
+          <span class="text-3xl">🚑</span>
+          <div><div class="font-black text-sm">报错急诊速查表</div><div class="text-xs m-muted">看不懂红字？贴进来秒变人话口令</div></div>
+        </a>
+        <a href="#/fails" class="m-panel hover-lift p-4 flex items-center gap-3 no-underline" style="color:inherit">
+          <span class="text-3xl">💥</span>
+          <div><div class="font-black text-sm">翻车彩蛋墙</div><div class="text-xs m-muted">收集搞笑翻车瞬间 (${fc}/16)</div></div>
+        </a>
       </div>
     </section>
 
     <section class="chalk p-5 sm:p-6 space-y-4">
       <div class="flex items-baseline justify-between flex-wrap gap-2">
-        <h2 class="text-lg font-black" style="color:#fde047">📋 后厨速记黑板：开发 = 开餐厅</h2>
-        <span class="text-xs opacity-75">工具常变，心法不变</span>
+        <h2 class="text-lg font-black" style="color:#fde047">📋 顺手对照表：技术词 = 开餐厅大白话</h2>
+        <span class="text-xs opacity-75">忘词了回来瞅一眼</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         ${METAPHOR.map((m) => `<div class="p-3 rounded-xl" style="background:rgba(255,255,255,.06)">
@@ -244,37 +300,38 @@ export function dayView(d, ctx) {
     <div class="flex items-center gap-3 flex-wrap px-1">
       <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background:#fde047;border:2px solid var(--ink)">${d.emoji}</div>
       <div class="flex-1 min-w-[170px]">
-        <div class="text-xs font-bold m-muted">第 ${d.id} 话 · ${d.time}${d.core ? ' · <span class="m-accent">⭐ 核心</span>' : ''}</div>
-        <h1 class="text-xl sm:text-3xl font-black leading-tight">${d.title}</h1>
-        <div class="m-muted text-xs sm:text-sm">${d.sub}</div>
+        <div class="text-xs font-bold m-muted">第 ${d.id} 话 · ${esc(d.comicTag || '')} · ${d.time}${d.core ? ' · <span class="m-accent">⭐ 核心</span>' : ''}</div>
+        <h1 class="text-xl sm:text-3xl font-black leading-tight">${esc(d.title)}</h1>
+        <div class="m-muted text-xs sm:text-sm">${esc(d.sub)}</div>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
         <button id="toggleReaderBtn" class="m-btn2 !text-xs !py-1.5 !px-2.5">${paged ? '📜 长图模式' : '📖 翻页阅读'}</button>
         <a href="#/fails" class="hidden sm:inline-flex m-btn2 !text-xs !py-1.5 !px-2.5">💥 ${dfOk}/${df.length}</a>
-        ${ctx.state.done[d.id] ? '<span class="stamp stamp-good text-xs">已出餐</span>' : ''}
+        ${ctx.state.done[d.id] ? '<span class="stamp stamp-good text-xs">已学完</span>' : ''}
       </div>
     </div>
 
     ${paged ? `<div class="m-panel p-1.5 flex gap-1 overflow-x-auto whitespace-nowrap no-scrollbar" id="pageTabs">
-      ${['① 漫画', '② 黑板', '③ 实战', '④ 试玩', '⑤ 剧场'].map((t, i) => `<button data-step="${i}" class="nav-btn !py-1 !px-2.5 text-xs ${i === 0 ? 'nav-on' : ''}">${t}</button>`).join('')}
+      ${['① 漫画', '② 讲人话', '③ 玩明白', '④ 测一测', '⑤ 电脑做'].map((t, i) => `<button data-step="${i}" class="nav-btn !py-1 !px-2.5 text-xs ${i === 0 ? 'nav-on' : ''}">${t}</button>`).join('')}
     </div>` : ''}
 
-    <div class="day-sec space-y-5" data-step="0">
+    <div class="day-sec space-y-4" data-step="0">
+      ${d.takeaway ? `<div class="m-soft px-4 py-2.5 text-xs sm:text-sm font-bold flex items-start gap-2" style="background:#fef9c3;border:1.5px solid #eab308"><span>🎯</span><span><b>这 1 话学完你会搞定：</b>${esc(d.takeaway)}</span></div>` : ''}
       ${renderStrip(d)}
-      ${d.id === 0 ? `${renderLunchDemoHtml('day0LunchDemo')}<details class="m-panel p-4" style="background:#fffdf6"><summary class="font-black text-sm cursor-pointer">💻 回家打开电脑准备开工时，再点这里展开「3 分钟保姆卡」</summary><div class="pt-3">${renderNannyCard()}</div></details>` : ''}
+      ${d.id === 0 ? `${renderLunchDemoHtml('day0LunchDemo')}<details class="m-panel p-4" style="background:#fffdf6"><summary class="font-black text-sm cursor-pointer">💻 回家坐电脑前准备动手？点这里展开「装软件 + 第 1 步怎么点」保姆卡</summary><div class="pt-3">${renderNannyCard()}</div></details>` : ''}
     </div>
 
     <div class="day-sec space-y-6" data-step="1">
       <section class="chalk p-5 sm:p-6 space-y-2.5">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h2 class="text-base sm:text-lg font-black" style="color:#fde047">🧑‍🏫 黑板报速记</h2>
+          <h2 class="text-base sm:text-lg font-black" style="color:#fde047">🧑‍🏫 大白话讲透</h2>
           <span class="text-xs opacity-75">点带 <span class="jg-q">?</span> 的词可原地看人话</span>
         </div>
         <div class="space-y-2 text-[15px] leading-relaxed">${d.plain.map((p) => `<div class="flex gap-2 items-start"><span style="color:#fbbf24">▸</span><div>${annotateJargon(p)}</div></div>`).join('')}</div>
       </section>
       ${renderBeforeAfter(d.id)}
       <section class="space-y-3">
-        <h2 class="text-lg font-black px-1">🧾 今日能直接抄的小票</h2>
+        <h2 class="text-lg font-black px-1">📋 直接照抄发给 AI 的话</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           ${d.skills.map((s, i) => `<div class="m-ticket p-4 space-y-2 flex flex-col">
             <div class="flex items-center justify-between gap-2">
@@ -289,10 +346,25 @@ export function dayView(d, ctx) {
     </div>
 
     <div class="day-sec" data-step="2">
+      <section class="m-panel p-5 sm:p-6 space-y-4" id="practice"></section>
+    </div>
+
+    <div class="day-sec space-y-5" data-step="3">
+      <section class="m-panel p-5 sm:p-6 space-y-4" id="drama"></section>
+      <section class="m-soft p-4 flex items-center justify-between gap-3 flex-wrap">
+        <div class="text-xs font-bold m-muted">这 1 话讲明白了吗？（匿名反馈帮我改得更好）</div>
+        <div class="flex gap-2">
+          <button data-fb="up" class="m-btn2 !py-1 !px-3 !text-xs ${fb === 'up' ? 'nav-on' : ''}">👍 讲明白了</button>
+          <button data-fb="down" class="m-btn2 !py-1 !px-3 !text-xs ${fb === 'down' ? 'nav-on' : ''}">🤔 还是有点懵</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="day-sec" data-step="4">
       <section class="m-panel p-5 space-y-3" style="background:${capOk ? '#f0fdf4' : '#fffaf0'};border-color:${capOk ? '#86efac' : '#f59e0b'}">
         <div class="flex items-start justify-between gap-2 flex-wrap">
           <div>
-            <div class="text-xs font-extrabold m-accent">🚀 贯穿主线实战 · ${esc(CAPSTONE.title)}（第 ${d.id + 1}/8 步）</div>
+            <div class="text-xs font-extrabold m-accent">💻 回家坐电脑前动手 · ${esc(CAPSTONE.title)}（第 ${d.id + 1}/8 步）</div>
             <h2 class="font-black text-base sm:text-lg mt-0.5">${capOk ? '✅ ' : ''}${esc(cap.title)}</h2>
             <div class="text-xs m-muted">${annotateJargon(esc(cap.goal))}</div>
           </div>
@@ -313,21 +385,6 @@ export function dayView(d, ctx) {
           <button class="m-btn2 !py-1.5 !px-3.5 !text-xs" data-copy="${esc(cap.followUpPrompt)}">📋 复制②-B（确认后开炒）</button>
         </div>` : ''}
         <p class="sm:hidden text-[11px] m-muted m-0">📱 手机浏览？点复制发到「微信文件传输助手」，回家坐电脑前贴给 AI。</p>
-      </section>
-    </div>
-
-    <div class="day-sec" data-step="3">
-      <section class="m-panel p-5 sm:p-6 space-y-4" id="practice"></section>
-    </div>
-
-    <div class="day-sec space-y-5" data-step="4">
-      <section class="m-panel p-5 sm:p-6 space-y-4" id="drama"></section>
-      <section class="m-soft p-4 flex items-center justify-between gap-3 flex-wrap">
-        <div class="text-xs font-bold m-muted">这 1 话对你有没有帮助？（匿名反馈帮我把下一版改得更好）</div>
-        <div class="flex gap-2">
-          <button data-fb="up" class="m-btn2 !py-1 !px-3 !text-xs ${fb === 'up' ? 'nav-on' : ''}">👍 这招管用</button>
-          <button data-fb="down" class="m-btn2 !py-1 !px-3 !text-xs ${fb === 'down' ? 'nav-on' : ''}">🤔 有点没看懂</button>
-        </div>
       </section>
     </div>
 
@@ -399,7 +456,7 @@ export function initDay(d, ctx, startAct, rerender, startStep) {
   // 分步翻页阅读逻辑
   if (isPaged(ctx)) {
     let step = typeof startAct === 'number' && !Number.isNaN(startAct)
-      ? 4
+      ? 3
       : typeof startStep === 'number' && !Number.isNaN(startStep)
         ? startStep
         : 0;
@@ -416,7 +473,7 @@ export function initDay(d, ctx, startAct, rerender, startStep) {
       if (pgPrev) pgPrev.disabled = step === 0;
       if (pgNext) pgNext.disabled = step === secs.length - 1;
       const ms = document.getElementById('uiMobSheet');
-      if (ms && step !== 3) ms.classList.add('hidden');
+      if (ms && step !== 2) ms.classList.add('hidden');
       ctx.state.lastRead = { day: d.id, step, ts: Date.now() };
       ctx.persist();
       ctx.renderMobileBar({

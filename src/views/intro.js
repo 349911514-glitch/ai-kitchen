@@ -107,7 +107,7 @@ function pickRecipe(pickedIds, avoidId) {
 const PROMPTS = {
   s1: `我想做一个网页版小工具，叫《冰箱剩菜救星》。\n\n用途：我勾选冰箱里有的菜，点按钮就随机推荐 1 个 15 分钟内能做完的菜谱和 3 步简易做法。\n\n要求：先做最简单的单页网页，中文界面，手机也能看；先别写代码，给我看一下你的计划。`,
   s2: `计划没问题，开始做吧！\n先做最简单的能跑版本就行，做完告诉我双击哪个文件打开看。`,
-  s3: `请参考截图红圈，帮我改 3 个地方：\n1. 「推荐一个」改成橘黄色圆角大按钮（高度 48px、白字加粗）；\n2. 食材标签选中后变成浅橘色带勾；\n3. 每道菜加一个「❤️ 收藏」按钮，把收藏存到浏览器本地，刷新不丢。\n其余逻辑别乱动。`,
+  s3: `请参考截图红圈，帮我改 3 个地方：\n1. 「推荐一个」改成橘黄色圆角大按钮（高度 48px，手指好点、白字加粗）；\n2. 食材标签选中后变成浅橘色带勾；\n3. 每道菜加一个「❤️ 收藏」按钮，把收藏记在浏览器本地，关掉网页再打开不丢。\n其余逻辑别乱动。`,
   s4: `我点了「❤️ 收藏」按钮没反应，浏览器里看到这句报错：\n「Uncaught TypeError: Cannot read properties of undefined」\n\n先别急着改代码！用大白话告诉我这是啥意思、哪儿写错了；确认修好后再帮我存个档（Git 提交）。`,
   s5: `这个《冰箱剩菜救星》我自己用着挺顺手，想发到网上让朋友手机也能点开。\n请用大白话一步一步教我免费发到 Cloudflare Pages，每一步告诉我点哪个按钮。`
 };
@@ -243,12 +243,36 @@ export function introView() {
           <span class="nar-cap">第 1 步 · 打开 AI，发出「第一句话」</span>
           <span class="sfx sfx-blue text-base sm:text-xl" style="transform:rotate(4deg)">开聊!</span>
         </div>
-        <p class="text-xs sm:text-sm font-bold" style="color:#1e3a8a">坐到电脑前打开 Antigravity / Codex，不用背英文代码——像发微信一样说清楚 3 件事：<b>叫啥、干啥用、先给我看计划</b>。</p>
+        <div class="rounded-2xl p-3.5 space-y-2.5" style="background:#fff;border:1.8px solid #93c5fd">
+          <div class="text-xs sm:text-sm font-black" style="color:#1e3a8a">📺 先搞懂：电脑上的 AI 编程软件，跟手机聊豆包有什么区别？</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-xl p-3 space-y-1" style="background:#f8fafc;border:1.5px solid #cbd5e1">
+              <div class="font-black">💬 手机聊豆包 / ChatGPT</div>
+              <div class="m-muted leading-snug">只回你一大段看不懂的英文代码，你也不知道贴到电脑哪儿。</div>
+            </div>
+            <div class="rounded-xl p-3 space-y-2" style="background:#eff6ff;border:1.5px solid #60a5fa">
+              <div class="font-black" style="color:#1d4ed8">🛠️ 电脑装 AI 编程软件（Antigravity / Codex / Cursor）</div>
+              <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                <div class="rounded-lg p-2" style="background:#fff;border:1px dashed #93c5fd">
+                  <div class="font-bold">📁 你的空文件夹</div>
+                  <div class="font-mono text-[10.5px] m-accent">my-fridge</div>
+                  <div class="m-muted leading-tight mt-0.5">空的，等着 AI 帮你建文件</div>
+                </div>
+                <div class="rounded-lg p-2" style="background:#fff;border:1px dashed #93c5fd">
+                  <div class="font-bold">💬 像微信的聊天框</div>
+                  <div class="m-muted leading-tight mt-0.5">你打中文提要求，AI 直接在左边建文件、写网页！</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11.5px] m-muted font-semibold">📱 现在用手机先看懂全程就行；真正动手时再回家坐电脑前装一个软件（都有免费额度）。</div>
+        </div>
+        <p class="text-xs sm:text-sm font-bold" style="color:#1e3a8a">不用背英文代码——像发微信一样说清楚 3 件事：<b>叫啥、干啥用、先给我看计划</b>。</p>
         ${renderChatPair({
           userText: PROMPTS.s1,
           copyPrompt: PROMPTS.s1,
           botMood: 'happy',
-          botText: '收到老板！食谱计划做好了：\n① 顶部放 6 个食材勾选框\n② 点按钮从 10 道快手菜里配 1 道 + 3 步做法\n③ 手机竖屏也能看\n\n老板觉得行，说声「开炒」我就动手！'
+          botText: '收到老板！食谱计划做好了：\n① 顶部放 6 个食材勾选框\n② 点按钮从 9 道快手菜里配 1 道 + 3 步做法\n③ 手机竖屏也能看\n\n老板觉得行，说声「开炒」我就动手！'
         })}
         <div class="text-xs font-bold px-3 py-2 rounded-xl" style="background:#fff;border:1.5px dashed #93c5fd">
           💡 <b>关键小套路</b>：结尾加一句「先别写代码，给我看计划」——就像让厨师先报菜名，不怕一上来炒出你不吃的！
@@ -267,8 +291,16 @@ export function introView() {
           userText: PROMPTS.s2,
           copyPrompt: PROMPTS.s2,
           botMood: 'proud',
-          botText: '出锅啦！双击文件夹里的 index.html 就能在浏览器打开。\n长这样——能跑，就是……有点像食堂公告栏👇'
+          botText: '出锅啦！我在你的文件夹里新建了一个叫 index.html 的网页文件，双击它就能打开。\n长这样——能跑，就是……有点像食堂公告栏👇'
         })}
+        <div class="rounded-xl p-3 space-y-1.5 text-xs" style="background:#fff;border:1.5px solid var(--line)">
+          <div class="flex items-center gap-2 flex-wrap font-bold">
+            <span class="px-2 py-0.5 rounded-lg" style="background:#f5ece0">📁 桌面 / my-fridge</span>
+            <span class="m-muted">→</span>
+            <span class="px-2 py-0.5 rounded-lg" style="background:#fef08a;border:1.5px solid var(--ink)">🌐 index.html</span>
+          </div>
+          <div class="m-muted leading-snug">这就是 AI 刚帮你建好的网页文件！不用看里面的英文代码，鼠标双击它，浏览器就会弹出下面这个画面 👇</div>
+        </div>
         <div class="max-w-[330px] mx-auto space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-bold m-muted px-1">
             <span>👇 点着试玩（v0.1 素颜刚出锅）</span>
@@ -311,6 +343,11 @@ export function introView() {
           <span class="nar-cap">第 4 步 · 坏了？别吼，先急诊再存档</span>
           <span class="sfx text-base sm:text-xl" style="transform:rotate(5deg)">轰——!!</span>
         </div>
+        <div class="rounded-xl p-3 space-y-1 text-xs leading-relaxed" style="background:#fff;border:1.5px solid #fca5a5">
+          <div class="font-black m-red">❓ 按钮点不动了，我去哪儿找报错？</div>
+          <div>① <b>最简单</b>：直接截一张出问题的图，告诉 AI「我点了收藏没反应，帮我查查原因」；</div>
+          <div>② 如果屏幕上（或按 F12 打开的监控屏里）跳出一行英文红字，<b>不用自己看懂</b>，整段复制贴给 AI 就行！</div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div class="rounded-xl p-3 space-y-1" style="background:#fee2e2;border:1.8px solid #dc2626">
             <div class="text-xs font-black m-red">❌ 小白踩坑吼法</div>
@@ -331,7 +368,7 @@ export function introView() {
         })}
         <div class="text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-2" style="background:#fff;border:1.5px dashed #fca5a5">
           <span class="text-base">💾</span>
-          <span>每搞定一个小功能就喊 AI：<b>「帮我存个档」</b>（专业名 Git 提交，打游戏存盘一样，不用自己记命令！）</span>
+          <span>每搞定一个小功能就喊 AI：<b>「帮我存个档」</b>（专业名 Git 提交，就像写 Word 文档时按 Ctrl+S 另存一个「好用版」，以后改坏了一句话退回刚才！）</span>
         </div>
       </div>
     </section>
@@ -343,7 +380,21 @@ export function introView() {
           <span class="nar-cap">第 5 步 · 开门营业！发到公网手机点开</span>
           <span class="sfx sfx-gold text-base sm:text-xl" style="transform:rotate(-5deg)">开业大吉!</span>
         </div>
-        <p class="text-xs sm:text-sm m-muted">前面做的网页还只躺在<b>你自己电脑文件夹</b>里；发到免费的托管平台（比如 Cloudflare Pages），就能拿到一个谁都能点开的网址：</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="rounded-xl p-3 space-y-1" style="background:#fff;border:1.5px solid var(--line)">
+            <div class="font-black text-xs sm:text-sm">💻 现在：只在你电脑硬盘</div>
+            <div class="text-[11.5px] m-muted leading-snug">双击能看，但文件在你自己电脑里，发微信给朋友打不开</div>
+          </div>
+          <div class="rounded-xl p-3 space-y-1" style="background:#fff7ed;border:1.5px solid #fdba74">
+            <div class="font-black text-xs sm:text-sm">☁️ 传到免费托管平台</div>
+            <div class="text-[11.5px] m-muted leading-snug">比如 Cloudflare Pages，像把照片传进云相册，把文件夹拖上去就免费放网上</div>
+          </div>
+          <div class="rounded-xl p-3 space-y-1" style="background:#f0fdf4;border:1.5px solid #86efac">
+            <div class="font-black text-xs sm:text-sm">🌍 拿到专属网址</div>
+            <div class="text-[11.5px] m-muted leading-snug">生成 https://... 链接，发进微信群，爸妈手机点一下就能打开！</div>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm m-muted">不用自己研究按钮在哪，直接把下面这句话发给 AI，它会一步一步带你在免费平台上点完：</p>
         ${renderChatPair({
           userText: PROMPTS.s5,
           copyPrompt: PROMPTS.s5,
